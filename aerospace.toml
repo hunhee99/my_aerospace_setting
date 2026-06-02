@@ -1,0 +1,172 @@
+# AeroSpace 설정 파일
+# 참고: https://nikitabobko.github.io/AeroSpace/guide
+
+# AeroSpace 시작 시 실행할 명령
+after-startup-command = []
+
+# 로그인 시 자동 시작
+start-at-login = true
+
+# 새 창의 기본 배치 방향 (auto / horizontal / vertical / tiles / accordion)
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+
+# 모니터가 바뀔 때만 마우스를 해당 모니터 중앙으로 이동
+# (on-focus-changed 로 매 포커스마다 옮기면 커서가 계속 튀어서 제외)
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+# macOS 가 숨긴(hide) 앱을 AeroSpace 가 자동으로 다시 표시하지 않음
+automatically-unhide-macos-hidden-apps = false
+
+# ===== 갭 설정 (편안한 시각적 여백) =====
+[gaps]
+inner.horizontal = 2
+inner.vertical = 2
+outer.left = 2
+outer.bottom = 2
+outer.top = 2
+outer.right = 2
+
+# ===== 메인 모드 키바인딩 =====
+# alt = Option 키 (macOS 단축키와 충돌 적음)
+[mode.main.binding]
+
+# --- 레이아웃 변경 ---
+alt-slash = 'layout tiles horizontal vertical'
+alt-comma = 'layout accordion horizontal vertical'
+
+# --- 포커스 이동 (vim 스타일) ---
+alt-h = 'focus left'
+alt-j = 'focus down'
+alt-k = 'focus up'
+alt-l = 'focus right'
+
+# --- 창 이동 (vim 스타일 + Shift) ---
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
+
+# --- 창 크기 조절 ---
+alt-minus = 'resize smart -50'
+alt-equal = 'resize smart +50'
+
+# --- 워크스페이스 전환 ---
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+alt-0 = 'workspace 10'
+
+# --- 창을 워크스페이스로 이동 (포커스 유지) ---
+alt-shift-1 = 'move-node-to-workspace 1 --focus-follows-window'
+alt-shift-2 = 'move-node-to-workspace 2 --focus-follows-window'
+alt-shift-3 = 'move-node-to-workspace 3 --focus-follows-window'
+alt-shift-4 = 'move-node-to-workspace 4 --focus-follows-window'
+alt-shift-5 = 'move-node-to-workspace 5 --focus-follows-window'
+alt-shift-6 = 'move-node-to-workspace 6 --focus-follows-window'
+alt-shift-7 = 'move-node-to-workspace 7 --focus-follows-window'
+alt-shift-8 = 'move-node-to-workspace 8 --focus-follows-window'
+alt-shift-9 = 'move-node-to-workspace 9 --focus-follows-window'
+alt-shift-0 = 'move-node-to-workspace 10 --focus-follows-window'
+
+# --- 직전 워크스페이스로 빠른 전환 ---
+alt-tab = 'workspace-back-and-forth'
+
+# --- 모니터 간 포커스 이동 ---
+alt-cmd-h = 'focus-monitor --wrap-around left'
+alt-cmd-l = 'focus-monitor --wrap-around right'
+
+# --- 현재 워크스페이스를 다른 모니터로 이동 (멀티 모니터 전용, 단일 모니터에선 무동작) ---
+alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+
+# --- 풀스크린 (네이티브 macOS 풀스크린이 아닌 AeroSpace 풀스크린) ---
+alt-f = 'fullscreen'
+
+# --- 플로팅 / 타일링 토글 ---
+alt-shift-space = 'layout floating tiling'
+
+# --- 창 join (인접 창과 컨테이너로 묶기, 방향별) ---
+alt-shift-semicolon = 'join-with right'
+alt-shift-comma = 'join-with left'
+
+# --- 서비스 모드 진입 ---
+alt-shift-enter = 'mode service'
+
+# --- 리사이즈 모드 진입 ---
+alt-r = 'mode resize'
+
+# ===== 서비스 모드 (재시작, 정리 등) =====
+[mode.service.binding]
+esc = ['reload-config', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']                         # 컨테이너 평탄화
+f = ['layout floating tiling', 'mode main']                         # 플로팅 토글
+backspace = ['close-all-windows-but-current', 'mode main']          # 현재 창 외 모두 닫기
+
+# 인접 창을 컨테이너로 묶기 (서비스 모드 — 이미 모드 안이라 모디파이어 불필요)
+h = ['join-with left', 'mode main']
+j = ['join-with down', 'mode main']
+k = ['join-with up', 'mode main']
+l = ['join-with right', 'mode main']
+
+# ===== 리사이즈 모드 (지속적 리사이징) =====
+[mode.resize.binding]
+h = 'resize width -50'
+j = 'resize height +50'
+k = 'resize height -50'
+l = 'resize width +50'
+esc = 'mode main'
+enter = 'mode main'
+
+# ===== 앱별 워크스페이스 자동 할당 =====
+# 자주 쓰는 앱을 특정 워크스페이스에 고정 (취향에 맞게 수정)
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Safari'
+run = 'move-node-to-workspace 2'
+
+[[on-window-detected]]
+if.app-id = 'com.google.Chrome'
+run = 'move-node-to-workspace 2'
+
+[[on-window-detected]]
+if.app-id = 'com.microsoft.VSCode'
+run = 'move-node-to-workspace 1'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Terminal'
+run = 'move-node-to-workspace 3'
+
+[[on-window-detected]]
+if.app-id = 'com.googlecode.iterm2'
+run = 'move-node-to-workspace 3'
+
+[[on-window-detected]]
+if.app-id = 'dev.warp.Warp-Stable'
+run = 'move-node-to-workspace 3'
+
+[[on-window-detected]]
+if.app-id = 'com.tinyspeck.slackmacgap'
+run = 'move-node-to-workspace 4'
+
+[[on-window-detected]]
+if.app-id = 'com.hnc.Discord'
+run = 'move-node-to-workspace 4'
+
+# 시스템 설정 / 계산기 등은 항상 플로팅
+[[on-window-detected]]
+if.app-id = 'com.apple.systempreferences'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.finder'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.calculator'
+run = 'layout floating'
